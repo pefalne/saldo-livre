@@ -19,9 +19,14 @@ function guardar() {
 let lancamentos = carregar();
 let mes = hojeIso().slice(0, 7);
 
-const nomeMes = (m) => {
+// "dezembro de 2026" (minúsculo, para usar no meio da frase)
+const mesPorExtenso = (m) => {
   const [a, n] = m.split('-').map(Number);
-  const t = new Date(a, n - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+  return new Date(a, n - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+};
+// "Dezembro de 2026" (para o título)
+const nomeMes = (m) => {
+  const t = mesPorExtenso(m);
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 
@@ -72,7 +77,7 @@ function render() {
     const dia = document.createElement('span'); dia.className = 'dia'; dia.textContent = l.fixo ? 'fixo' : l.data.slice(8, 10);
     const desc = document.createElement('span'); desc.className = 'desc';
     const b = document.createElement('b'); b.textContent = l.descricao;
-    const sm = document.createElement('small'); sm.textContent = l.fixo ? `${l.categoria}, todo mês desde ${nomeMes(l.data.slice(0, 7))}` : l.categoria;
+    const sm = document.createElement('small'); sm.textContent = l.fixo ? `${l.categoria}, todo mês desde ${mesPorExtenso(l.data.slice(0, 7))}` : l.categoria;
     desc.append(b, sm);
     const v = document.createElement('span'); v.className = `v ${l.tipo}`; v.textContent = `${l.tipo === 'entrada' ? '+' : '−'} ${moeda(l.valor)}`;
     const x = document.createElement('button'); x.type = 'button'; x.textContent = '×';
