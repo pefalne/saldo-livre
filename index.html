@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saldo Livre</title>
+  <meta name="description" content="Quanto ainda dá para gastar este mês. Controle financeiro simples, que funciona no navegador e guarda tudo só no seu aparelho.">
+  <meta name="theme-color" content="#EEF2F0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F2A44'/%3E%3Crect x='6' y='19' width='20' height='5' rx='2.5' fill='%23F2C14E'/%3E%3Crect x='6' y='9' width='12' height='5' rx='2.5' fill='%23EEF2F0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#novo">Pular para o formulário</a>
+  <header class="topo">
+    <span class="marca">Saldo Livre</span>
+    <nav class="mes" aria-label="Mês">
+      <button type="button" id="mes-ant" aria-label="Mês anterior">‹</button>
+      <h1 id="mes-nome" aria-live="polite"></h1>
+      <button type="button" id="mes-prox" aria-label="Próximo mês">›</button>
+    </nav>
+  </header>
+
+  <main class="grade">
+    <section class="destaque" aria-labelledby="frase">
+      <p id="frase" class="frase"></p>
+      <p id="por-dia" class="por-dia"></p>
+
+      <div class="regua" role="img" id="regua" aria-label=""></div>
+      <dl class="totais">
+        <div><dt>Entrou</dt><dd id="t-entradas"></dd></div>
+        <div><dt>Contas fixas</dt><dd id="t-fixas"></dd></div>
+        <div><dt>Gastos do mês</dt><dd id="t-variaveis"></dd></div>
+      </dl>
+
+      <form id="novo" class="novo" novalidate>
+        <fieldset class="tipo">
+          <legend class="sr">Tipo</legend>
+          <label><input type="radio" name="tipo" value="saida" checked> Gastei</label>
+          <label><input type="radio" name="tipo" value="entrada"> Recebi</label>
+        </fieldset>
+        <label class="campo valor">Valor
+          <input id="f-valor" name="valor" inputmode="decimal" autocomplete="off" placeholder="0,00" required>
+        </label>
+        <label class="campo">Com o quê
+          <input id="f-desc" name="descricao" maxlength="80" autocomplete="off" placeholder="Feira, aluguel, salário..." required>
+        </label>
+        <div class="linha">
+          <label class="campo">Categoria
+            <input id="f-cat" name="categoria" list="categorias" maxlength="30" placeholder="Comida">
+            <datalist id="categorias"></datalist>
+          </label>
+          <label class="campo">Data
+            <input id="f-data" name="data" type="date" required>
+          </label>
+        </div>
+        <label class="fixo"><input type="checkbox" name="fixo" id="f-fixo"> Repete todo mês (salário, aluguel, internet)</label>
+        <p id="erro" class="erro" role="alert"></p>
+        <button class="salvar" type="submit">Lançar</button>
+      </form>
+    </section>
+
+    <section class="extrato" aria-labelledby="t-extrato">
+      <h2 id="t-extrato">Extrato do mês</h2>
+      <div id="cats" class="cats"></div>
+      <ul id="lista" class="lista"></ul>
+      <p id="vazio" class="vazio">Nada lançado neste mês. Comece pelo que entrou: salário, bico, pensão.</p>
+
+      <details class="dados">
+        <summary>Seus dados</summary>
+        <p>Tudo fica guardado só neste navegador. Nada vai para servidor nenhum. Faça uma cópia de vez em quando.</p>
+        <div class="botoes">
+          <button type="button" id="b-json">Baixar cópia (.json)</button>
+          <button type="button" id="b-csv">Baixar planilha (.csv)</button>
+          <label class="botao-arquivo">Restaurar cópia<input type="file" id="b-import" accept="application/json,.json"></label>
+          <button type="button" id="b-apagar" class="perigo">Apagar tudo</button>
+        </div>
+        <p id="aviso-dados" class="aviso" role="status"></p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Código aberto em <a href="https://github.com/pefalne/saldo-livre">github.com/pefalne/saldo-livre</a>. Feito por <a href="https://github.com/pefalne">Pedro Alves</a>.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
