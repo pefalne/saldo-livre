@@ -9,6 +9,8 @@ Quanto ainda dá para gastar este mês. Você lança o que entrou e o que saiu, 
 **Usar agora:** https://pefalne.github.io/saldo-livre/
 
 - Contas que se repetem (salário, aluguel, internet) são lançadas uma vez e valem para todos os meses seguintes.
+- **Contas do mês:** cadastre as contas que vencem todo mês (luz, água, cartão). Enquanto não estão pagas, o valor já sai do que dá para gastar; ao marcar "paga", vira gasto no extrato.
+- **Metas:** "Notebook, R$ 4.000 até junho" mostra quanto já guardou e quanto guardar por mês.
 - Os gastos aparecem por categoria e numa régua do mês: contas fixas, gastos e o que sobra.
 - Os dados ficam **só no seu navegador** (localStorage). Nada vai para servidor. Dá para baixar uma cópia (.json), restaurar a cópia e baixar uma planilha (.csv que abre no Excel).
 - Funciona no celular, tem modo escuro automático e dá para usar só com o teclado.

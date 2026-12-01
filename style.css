@@ -70,6 +70,7 @@ button, input { font: inherit; color: inherit; }
 .regua .r-fixas { background: var(--fixas); }
 .regua .r-var { background: var(--sai); }
 .regua .r-livre { background: var(--regua); }
+.regua .r-contas { background: repeating-linear-gradient(45deg, var(--sai) 0 4px, transparent 4px 8px); }
 @media (prefers-reduced-motion: reduce) { .regua span { transition: none; } }
 
 .totais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 36px; }
@@ -146,3 +147,24 @@ button, input { font: inherit; color: inherit; }
 
 .rodape { max-width: 1080px; margin: 0 auto; padding: 0 16px 32px; color: var(--tinta-2); font-size: 0.88rem; }
 .rodape a { color: inherit; }
+
+/* Contas do mês e metas */
+.bloco { margin-top: 36px; }
+.bloco h2 { font: 800 1.3rem/1.2 var(--display); margin: 0 0 6px; letter-spacing: -0.01em; }
+.resumo-bloco { margin: 0 0 8px; color: var(--tinta-2); }
+.lista-extra { list-style: none; margin: 0; padding: 0; }
+.lista-extra li { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--linha); }
+.lista-extra .nome b { display: block; overflow-wrap: anywhere; }
+.lista-extra .nome small { color: var(--tinta-2); }
+.lista-extra .atrasada small { color: var(--sai); font-weight: 700; }
+.lista-extra .paga b { text-decoration: line-through; color: var(--tinta-2); }
+.lista-extra input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--entra); }
+.lista-extra .v { font-weight: 700; white-space: nowrap; }
+.lista-extra button { min-width: 34px; height: 34px; border: 1px solid var(--linha); border-radius: 8px; background: var(--folha); color: var(--tinta); cursor: pointer; padding: 0 10px; font-size: 0.9rem; }
+.lista-extra .x { border-color: transparent; background: none; color: var(--tinta-2); font-size: 1.1rem; }
+.lista-extra li.meta { grid-template-columns: 1fr auto auto; }
+.meta .barra { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--folha); border: 1px solid var(--linha); overflow: hidden; }
+.meta .barra span { display: block; height: 100%; background: var(--entra); }
+.novo-extra { margin-top: 10px; }
+.novo-extra summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.form-extra { display: grid; gap: 12px; margin-top: 8px; background: var(--folha); border: 1px solid var(--linha); border-radius: 14px; padding: 16px; }
