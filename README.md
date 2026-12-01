@@ -2,7 +2,7 @@
 
 Quanto ainda dá para gastar este mês. Você lança o que entrou e o que saiu, e a página mostra o saldo livre até o fim do mês e quanto dá por dia.
 
-[![Testes](https://img.shields.io/github/actions/workflow/status/pefalne/saldo-livre/test.yml?branch=main&label=testes)](https://github.com/pefalne/saldo-livre/actions) [![Versão](https://img.shields.io/github/v/release/pefalne/saldo-livre?label=vers%C3%A3o&color=FFD60A)](https://github.com/pefalne/saldo-livre/releases) ![Dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/pefalne/saldo-livre/ci.yml?branch=main&label=CI)](https://github.com/pefalne/saldo-livre/actions/workflows/ci.yml) [![CodeQL](https://img.shields.io/github/actions/workflow/status/pefalne/saldo-livre/codeql.yml?branch=main&label=CodeQL)](https://github.com/pefalne/saldo-livre/actions/workflows/codeql.yml) [![Versão](https://img.shields.io/github/v/release/pefalne/saldo-livre?label=vers%C3%A3o&color=FFD60A)](https://github.com/pefalne/saldo-livre/releases) ![Dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
 <p align="center"><img src="docs/computador.png" alt="Saldo Livre no computador" width="68%"> <img src="docs/celular.png" alt="Saldo Livre no celular" width="26%"></p>
 
