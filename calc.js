@@ -83,6 +83,80 @@ export function validarBackup(dados) {
       /^\d{4}-\d{2}-\d{2}$/.test(l.data) && typeof l.descricao === 'string';
     if (!ok) throw new Error(`Lançamento ${i + 1} inválido.`);
     return { id: String(l.id || `${Date.now()}-${i}`), tipo: l.tipo, valor: l.valor, descricao: l.descricao.slice(0, 80),
-      categoria: String(l.categoria || 'Outros').slice(0, 30), data: l.data, fixo: Boolean(l.fixo) };
+      categoria: String(l.categoria || 'Outros').slice(0, 30), data: l.data, fixo: Boolean(l.fixo),
+      ...(typeof l.ref === 'string' && /^(conta|meta):/.test(l.ref) ? { ref: l.ref.slice(0, 80) } : {}) };
   });
+}
+
+// ---------- Contas a pagar (repetem todo mês a partir do mês de criação) ----------
+// conta: { id, nome, valor (centavos), dia (1-31), desde: 'AAAA-MM', pagas: ['AAAA-MM', ...] }
+
+/** Dia de vencimento real no mês (dia 31 em fevereiro vira o último dia). */
+export function vencimentoNoMes(conta, mes) {
+  const dia = Math.min(conta.dia, diasNoMes(mes));
+  return `${mes}-${String(dia).padStart(2, '0')}`;
+}
+
+/** Contas do mês com situação: 'paga', 'atrasada' ou 'aberta'. */
+export function contasDoMes(contas, mes, hoje) {
+  return contas
+    .filter((c) => c.desde <= mes)
+    .map((c) => {
+      const vencimento = vencimentoNoMes(c, mes);
+      const paga = (c.pagas || []).includes(mes);
+      const situacao = paga ? 'paga' : vencimento < hoje ? 'atrasada' : 'aberta';
+      return { ...c, vencimento, situacao };
+    })
+    .sort((a, b) => a.vencimento.localeCompare(b.vencimento) || a.nome.localeCompare(b.nome));
+}
+
+/** Soma das contas ainda não pagas no mês (dinheiro já comprometido). */
+export function comprometidoNoMes(contas, mes, hoje) {
+  return contasDoMes(contas, mes, hoje).filter((c) => c.situacao !== 'paga').reduce((t, c) => t + c.valor, 0);
+}
+
+// ---------- Metas ----------
+// meta: { id, nome, alvo (centavos), guardado (centavos), prazo: 'AAAA-MM' }
+
+/** Meses de hoje até o prazo, contando o mês atual (mínimo 1). */
+export function mesesAte(prazo, hoje) {
+  const [a1, m1] = hoje.slice(0, 7).split('-').map(Number);
+  const [a2, m2] = prazo.split('-').map(Number);
+  return Math.max(1, (a2 - a1) * 12 + (m2 - m1) + 1);
+}
+
+export function situacaoMeta(meta, hoje) {
+  const falta = Math.max(0, meta.alvo - meta.guardado);
+  const atrasada = meta.prazo < hoje.slice(0, 7) && falta > 0;
+  const meses = mesesAte(meta.prazo, hoje);
+  return {
+    falta,
+    pct: meta.alvo > 0 ? Math.min(100, Math.floor((meta.guardado / meta.alvo) * 100)) : 0,
+    concluida: falta === 0,
+    atrasada,
+    meses: atrasada ? 0 : meses,
+    porMes: falta === 0 ? 0 : atrasada ? falta : Math.ceil(falta / meses),
+  };
+}
+
+/** Valida e limpa contas e metas vindas de um backup. */
+export function validarExtras(dados) {
+  const contas = Array.isArray(dados?.contas) ? dados.contas : [];
+  const metas = Array.isArray(dados?.metas) ? dados.metas : [];
+  const okMes = (m) => /^\d{4}-\d{2}$/.test(m);
+  return {
+    contas: contas.map((c, i) => {
+      if (!c || typeof c.nome !== 'string' || !Number.isSafeInteger(c.valor) || c.valor <= 0 || !(c.dia >= 1 && c.dia <= 31) || !okMes(c.desde)) {
+        throw new Error(`Conta ${i + 1} inválida.`);
+      }
+      return { id: String(c.id || `c${Date.now()}-${i}`), nome: c.nome.slice(0, 60), valor: c.valor, dia: Math.floor(c.dia), desde: c.desde,
+        pagas: (Array.isArray(c.pagas) ? c.pagas : []).filter(okMes) };
+    }),
+    metas: metas.map((m, i) => {
+      if (!m || typeof m.nome !== 'string' || !Number.isSafeInteger(m.alvo) || m.alvo <= 0 || !Number.isSafeInteger(m.guardado) || m.guardado < 0 || !okMes(m.prazo)) {
+        throw new Error(`Meta ${i + 1} inválida.`);
+      }
+      return { id: String(m.id || `m${Date.now()}-${i}`), nome: m.nome.slice(0, 60), alvo: m.alvo, guardado: m.guardado, prazo: m.prazo };
+    }),
+  };
 }

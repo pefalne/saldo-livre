@@ -68,6 +68,42 @@
       <ul id="lista" class="lista"></ul>
       <p id="vazio" class="vazio">Nada lançado neste mês. Comece pelo que entrou: salário, bico, pensão.</p>
 
+      <section class="bloco" aria-labelledby="t-contas">
+        <h2 id="t-contas">Contas do mês</h2>
+        <p id="contas-resumo" class="resumo-bloco"></p>
+        <ul id="contas" class="lista-extra"></ul>
+        <details class="novo-extra">
+          <summary>Adicionar conta que vence todo mês</summary>
+          <form id="f-conta" class="form-extra" novalidate>
+            <label class="campo">Conta<input name="nome" maxlength="60" placeholder="Luz, água, cartão..." required></label>
+            <div class="linha">
+              <label class="campo">Valor<input name="valor" inputmode="decimal" placeholder="0,00" required></label>
+              <label class="campo">Vence todo dia<input name="dia" type="number" min="1" max="31" inputmode="numeric" placeholder="10" required></label>
+            </div>
+            <p class="erro" role="alert"></p>
+            <button class="salvar" type="submit">Adicionar conta</button>
+          </form>
+        </details>
+      </section>
+
+      <section class="bloco" aria-labelledby="t-metas">
+        <h2 id="t-metas">Metas</h2>
+        <ul id="metas" class="lista-extra"></ul>
+        <details class="novo-extra">
+          <summary>Criar meta</summary>
+          <form id="f-meta" class="form-extra" novalidate>
+            <label class="campo">Para quê<input name="nome" maxlength="60" placeholder="Notebook, viagem, reserva..." required></label>
+            <div class="linha">
+              <label class="campo">Quanto<input name="alvo" inputmode="decimal" placeholder="0,00" required></label>
+              <label class="campo">Até quando<input name="prazo" type="month" required></label>
+            </div>
+            <label class="campo">Já tenho guardado (opcional)<input name="guardado" inputmode="decimal" placeholder="0,00"></label>
+            <p class="erro" role="alert"></p>
+            <button class="salvar" type="submit">Criar meta</button>
+          </form>
+        </details>
+      </section>
+
       <details class="dados">
         <summary>Seus dados</summary>
         <p>Tudo fica guardado só neste navegador. Nada vai para servidor nenhum. Faça uma cópia de vez em quando.</p>
